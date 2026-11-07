@@ -29,14 +29,14 @@ export function SiteLayout({ children, currentPath }: { children: ReactNode; cur
     setSolutionsOpen(false)
   }
 
-  const handleMenuBlur = (event: FocusEvent<HTMLDivElement>) => {
+  const handleMenuBlur = (event: FocusEvent<HTMLElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setSolutionsOpen(false)
   }
 
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="site-header">
+      <header className="site-header" onMouseLeave={() => setSolutionsOpen(false)} onBlur={handleMenuBlur}>
         <div className="header-inner container">
           <a className="brand" href="/" aria-label="Memoire Ventures home" onClick={closeMenus}>
             <span className="brand-mark"><img src="/images/memoire-mark.png" alt="" /></span>
@@ -56,33 +56,33 @@ export function SiteLayout({ children, currentPath }: { children: ReactNode; cur
             <div
               className={`nav-solutions${solutionsOpen ? ' is-open' : ''}`}
               onMouseEnter={() => setSolutionsOpen(true)}
-              onMouseLeave={() => setSolutionsOpen(false)}
-              onFocus={() => setSolutionsOpen(true)}
-              onBlur={handleMenuBlur}
             >
-              <a href="/solutions" className={`nav-link${solutionsActive ? ' is-active' : ''}`} aria-current={solutionsActive ? 'page' : undefined} onClick={closeMenus}>Solutions</a>
+              <a href="/solutions" className={`nav-link${solutionsActive ? ' is-active' : ''}`} aria-current={solutionsActive ? 'page' : undefined} onFocus={() => setSolutionsOpen(true)} onClick={closeMenus}>Solutions</a>
               <button
                 type="button"
                 className="solutions-toggle"
-                aria-label={solutionsOpen ? 'Solution areas are open' : 'Show solution areas'}
+                aria-label={solutionsOpen ? 'Hide solution areas' : 'Show solution areas'}
                 aria-expanded={solutionsOpen}
                 aria-controls="solutions-menu"
-                onClick={() => setSolutionsOpen(true)}
+                onClick={() => {
+                  if (window.matchMedia('(max-width: 820px)').matches) setSolutionsOpen((open) => !open)
+                  else setSolutionsOpen(true)
+                }}
               >
                 <Icon name="chevron-down" size={15} />
               </button>
-              <div className="solutions-menu" id="solutions-menu" aria-label="Solution areas" aria-hidden={!solutionsOpen}>
-                <div className="solutions-menu-head"><span>FOUR CONNECTED OFFERINGS</span><a href="/solutions" onClick={closeMenus}>View all solutions <Icon name="arrow-right" size={15} /></a></div>
-                <div className="solutions-menu-grid">
-                  {pools.map((pool) => <PoolMenuLink key={pool.slug} pool={pool} close={closeMenus} active={currentPath === `/solutions/${pool.slug}`} />)}
-                </div>
+            </div>
+            <div className={`solutions-menu${solutionsOpen ? ' is-open' : ''}`} id="solutions-menu" aria-label="Solution areas" aria-hidden={!solutionsOpen}>
+              <div className="solutions-menu-head"><span>OUR SOLUTION AREAS</span><a href="/solutions" onClick={closeMenus}>View all solutions <Icon name="arrow-right" size={15} /></a></div>
+              <div className="solutions-menu-grid">
+                {pools.map((pool) => <PoolMenuLink key={pool.slug} pool={pool} close={closeMenus} active={currentPath === `/solutions/${pool.slug}`} />)}
               </div>
             </div>
             {standardLinks.map((item) => {
               const active = currentPath === item.href || currentPath.startsWith(`${item.href}/`)
               return <a key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className={`nav-link${active ? ' is-active' : ''}`} onClick={closeMenus}>{item.label}</a>
             })}
-            <a href="/contact" className="button button-nav" onClick={closeMenus}>Talk to Memoire <Icon name="arrow-up-right" size={16} /></a>
+            <a href="/contact" className="button button-nav" onClick={closeMenus}>Contact <Icon name="arrow-up-right" size={16} /></a>
           </nav>
         </div>
       </header>
