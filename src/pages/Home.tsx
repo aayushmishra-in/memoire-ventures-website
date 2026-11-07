@@ -14,20 +14,13 @@ export default function Home() {
     <section className="hero-section">
       <div className="container hero-layout">
         <div className="hero-copy">
-          <Eyebrow light>CONNECTED TECHNOLOGY FOR BUSINESS OPERATIONS</Eyebrow>
           <h1>One business.<br /><em>Connected technology.</em></h1>
           <p className="hero-lede">Memoire helps businesses support their technology, connect physical operations, understand what is happening and manage AI use responsibly.</p>
           <div className="hero-actions"><ButtonLink href="/contact">Discuss a solution <Icon name="arrow-right" size={18} /></ButtonLink><ButtonLink href="/solutions" variant="outline">Explore our capabilities <Icon name="arrow-right" size={17} /></ButtonLink></div>
-          <div className="hero-focus"><span className="hero-focus-mark"><Icon name="bolt" size={19} /></span><p><strong>Starting with industrial energy and critical-asset monitoring.</strong><br />Growing the wider portfolio as needs and delivery capacity are validated.</p></div>
         </div>
         <figure className="hero-visual">
           <img src="/images/industrial-pump-room.jpg" alt="Illustrative view of industrial pump and motor equipment" fetchPriority="high" />
-          <div className="hero-photo-caption"><span className="photo-index">SITE / 01</span><span>Equipment and utility monitoring<br />shown as an illustrative setting</span></div>
-          <div className="hero-flow-card" aria-label="A connected view of operations">
-            <div className="hero-flow-head"><span className="status-dot" /> OPERATING CONTEXT</div>
-            <div className="hero-flow-line"><span><Icon name="bolt" size={17} /></span><i /><span><Icon name="activity" size={17} /></span><i /><span><Icon name="chart" size={17} /></span></div>
-            <div className="hero-flow-labels"><span>Utilities</span><span>Assets</span><span>Information</span></div>
-          </div>
+          <div className="hero-photo-caption">Equipment and utility monitoring<br />shown as an illustrative setting</div>
           <figcaption>Illustrative industrial site · no customer deployment depicted</figcaption>
         </figure>
       </div>
