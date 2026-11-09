@@ -119,7 +119,7 @@ export const faqs = [
 ]
 
 export const pageMetadata: Record<string, { title: string; description: string }> = {
-  '/': { title: 'Memoire Ventures | Connected Technology Solutions', description: 'Support business technology, connect physical operations, understand what is happening and manage AI use responsibly.' },
+  '/': { title: 'Memoire Ventures | IT, IoT and AI Governance for Operations', description: 'Memoire connects business IT, physical operations and AI. One accountable partner from first assessment to ongoing support.' },
   '/solutions': { title: 'Solutions | Memoire Ventures', description: 'Explore four connected offering pools spanning IT, IoT, operations intelligence and AI governance.' },
   '/solutions/it-solutions': { title: 'IT Solutions | Memoire Ventures', description: 'Technology planning, software, integration and support shaped around business needs.' },
   '/solutions/iot-solutions': { title: 'IoT Solutions | Memoire Ventures', description: 'Connect compatible equipment, utilities and systems for clearer operational monitoring.' },

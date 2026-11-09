@@ -1,34 +1,22 @@
-import { useState, type FocusEvent, type MouseEvent } from 'react'
-import { industries, lifecycle, pools } from '../data'
-import { ButtonLink, ClosingCta, Eyebrow, PoolCard } from '../components/SiteLayout'
+import { ButtonLink, Eyebrow } from '../components/SiteLayout'
 import { Icon } from '../components/Icon'
-import { FacilityScene, type HeroLayer } from '../components/FacilityScene'
+import { FacilityScene } from '../components/FacilityScene'
 
-const heroLayers: { id: HeroLayer; number: string; label: string; href: string }[] = [
-  { id: 'it', number: '01', label: 'ESTABLISH · IT', href: '/solutions/it-solutions' },
-  { id: 'iot', number: '02', label: 'CONNECT · IoT', href: '/solutions/iot-solutions' },
-  { id: 'operations', number: '03', label: 'UNDERSTAND · OPERATIONS INTELLIGENCE', href: '/solutions/ai-infrastructure-intelligence' },
-  { id: 'governance', number: '04', label: 'GOVERN · AI GOVERNANCE', href: '/solutions/ai-governance-risk' },
+const PRIMARY_CTA_LABEL = 'Schedule a call'
+const solutions = [
+  { title: 'IT Solutions', eyebrow: 'Establish the foundation', body: 'Plan, connect and support the business systems your teams rely on.', tags: ['IT health check', 'Integrations', 'Cloud and network', 'Security review', 'Support'], icon: 'network', slug: 'it-solutions' },
+  { title: 'IoT Solutions', eyebrow: 'Connect physical operations', body: 'Connect equipment and utilities so teams can see status, patterns and exceptions.', tags: ['Energy and power', 'Water and environment', 'Machine health', 'Facility systems'], icon: 'activity', slug: 'iot-solutions' },
+  { title: 'AI & Operations Intelligence', eyebrow: 'Understand what is happening', body: 'Turn equipment and system data into dashboards, alerts and recommendations your team can act on.', tags: ['Data readiness', 'Dashboards and alerts', 'Trend and anomaly insights', 'Monthly operating reports'], icon: 'chart', slug: 'ai-infrastructure-intelligence' },
+  { title: 'AI Governance & Risk', eyebrow: 'Govern AI use', body: 'Know where AI is used, who owns it and what risks it carries, with the policies and records to back it up.', tags: ['AI inventory', 'Risk review', 'Policies and approvals', 'Audit-ready records'], icon: 'shield', slug: 'ai-governance-risk' },
 ]
-
-function clearLayerOnPointerLeave(event: MouseEvent<HTMLAnchorElement>, clear: () => void) {
-  if (!event.currentTarget.matches(':focus-visible')) clear()
-}
-
-function clearLayerOnBlur(event: FocusEvent<HTMLAnchorElement>, clear: () => void) {
-  if (!event.currentTarget.matches(':hover')) clear()
-}
-
-const story = [
-  { icon: 'network' as const, number: '01', title: 'Support your technology', text: 'Plan and connect the business systems people rely on.' },
-  { icon: 'activity' as const, number: '02', title: 'Connect physical operations', text: 'Bring compatible assets, utilities and site signals into view.' },
-  { icon: 'chart' as const, number: '03', title: 'Understand what is happening', text: 'Organize information and explore useful operational patterns.' },
-  { icon: 'shield' as const, number: '04', title: 'Manage AI use responsibly', text: 'Make AI ownership, review and oversight easier to organize.' },
+const steps = [['01','Understand','Clarify the operating question, the people involved, your existing systems and the limits of the site.'],['02','Design','Agree scope, components, data access, responsibilities and how success will be accepted.'],['03','Pilot','Test a limited scope against an agreed baseline before committing to a full rollout.'],['04','Implement','Connect, configure and test systems and devices, then document and train your team.'],['05','Support','Monitor results, tune alerts, review progress and adjust as needs change.']]
+const delivery = [['plug','Integrate with care','We check interfaces and permissions before choosing devices or software.'],['map','Plan for the site','Access, safety, connectivity and approvals shape the plan from day one.'],['shield','Coordinate security','We review data flows and access with your teams and qualified specialists.'],['network','Make ownership clear','We agree who reviews alerts and who owns operational decisions.']]
+const sectors = [
+  ['factory','Manufacturing and industrial sites','See machine status, downtime, energy and utility use in one place.'],['building','Commercial buildings and campuses','Track energy, HVAC, water and backup power across buildings and campuses.'],['infrastructure','Utilities and infrastructure','Monitor remote assets, energy and water networks, and field equipment.'],['route','Fleet and field operations','See vehicle location, fuel use and remote equipment status.'],['network','Digital enterprises and AI adopters','Bring your IT, data and AI use under clear control.'],
 ]
 
 export default function Home() {
-  const [activeHeroLayer, setActiveHeroLayer] = useState<HeroLayer | null>(null)
-
+  const solutionHeading = <>Choose a place to start.<br /><span>The work can connect from there.</span></>
   return <>
     <section className="hero-section">
       <div className="container hero-layout">
@@ -36,55 +24,18 @@ export default function Home() {
           <Eyebrow>TECHNOLOGY SOLUTIONS &amp; TRANSFORMATION</Eyebrow>
           <h1>One Business.<br /><em>Connected Technology.</em></h1>
           <p className="hero-lede">We connect your IT, equipment and operational data so you can see what’s happening, and put clear controls around how AI is used. One accountable partner, from first assessment to ongoing support.</p>
-          <div className="hero-actions"><ButtonLink href="/contact">Discuss a solution <Icon name="arrow-right" size={18} /></ButtonLink><ButtonLink href="/solutions" variant="outline">Explore our capabilities <Icon name="arrow-right" size={17} /></ButtonLink></div>
+          <div className="hero-actions"><ButtonLink href="/contact">Schedule a call <Icon name="arrow-right" size={18} /></ButtonLink><ButtonLink href="/solutions" variant="outline">See our solutions <Icon name="arrow-right" size={17} /></ButtonLink></div>
+          <p className="hero-trust-line">Assessment first · Pilot before scale · Documented acceptance</p>
         </div>
         <figure className="hero-visual">
-          <FacilityScene activeLayer={activeHeroLayer} />
+          <FacilityScene />
         </figure>
-      </div>
-      <div className="container hero-bottom-line" role="group" aria-label="Highlight a connected stage in the Signal Path illustration">
-        {heroLayers.map((layer) => <a
-          key={layer.id}
-          href={layer.href}
-          className="hero-layer-button"
-          data-stage={layer.id}
-          onMouseEnter={() => setActiveHeroLayer(layer.id)}
-          onMouseLeave={(event) => clearLayerOnPointerLeave(event, () => setActiveHeroLayer(null))}
-          onFocus={() => setActiveHeroLayer(layer.id)}
-          onBlur={(event) => clearLayerOnBlur(event, () => setActiveHeroLayer(null))}
-        ><span>{layer.number}</span>{layer.label}</a>)}
       </div>
     </section>
 
-    <section className="section story-section"><div className="container">
-      <div className="story-intro"><div><Eyebrow>ONE CONNECTED BUSINESS</Eyebrow><h2>From everyday technology to physical operations and AI oversight.</h2></div><p>Organizations need reliable systems, useful operational information and clear responsibility as technology grows. Memoire brings related capabilities together around the problem at hand.</p></div>
-      <div className="story-grid">{story.map((item, index) => <article className="story-step" key={item.number}><div className="story-step-top"><span className="story-step-icon"><Icon name={item.icon} size={22} /></span><span>{item.number}</span></div><h3>{item.title}</h3><p>{item.text}</p>{index < story.length - 1 && <span className="story-step-arrow" aria-hidden="true"><Icon name="arrow-right" size={18} /></span>}</article>)}</div>
-    </div></section>
-
-    <section className="section home-pools"><div className="container">
-      <div className="section-heading"><Eyebrow>FOUR OFFERING POOLS</Eyebrow><h2>Choose a place to start.<br /><span>The work can connect from there.</span></h2><p>One focused assessment can clarify what is already in place, what information is available and which next step fits.</p></div>
-      <div className="pool-grid">{pools.map((pool) => <PoolCard key={pool.slug} pool={pool} />)}</div>
-      <div className="section-end-link"><a className="text-link" href="/solutions">See how the offerings connect <Icon name="arrow-right" size={17} /></a></div>
-    </div></section>
-
-    <section className="section home-process"><div className="container">
-      <div className="process-header"><div><Eyebrow>HOW MEMOIRE WORKS</Eyebrow><h2>Clear steps from first question to ongoing support.</h2></div><a className="text-link" href="/services">View the delivery approach <Icon name="arrow-right" size={17} /></a></div>
-      <div className="process-track">{lifecycle.map((step, index) => <article className="process-step" key={step.number}><span className="process-number">{step.number}</span><div className="process-step-copy"><h3>{step.title}</h3><p>{step.text}</p></div>{index < lifecycle.length - 1 && <span className="process-arrow" aria-hidden="true"><Icon name="arrow-right" size={17} /></span>}</article>)}</div>
-      <p className="process-note"><Icon name="compass" size={18} />Site access, safety, connectivity, data availability and customer approvals all shape the final delivery plan.</p>
-    </div></section>
-
-    <section className="section home-industries"><div className="container">
-      <div className="home-industry-header"><div><Eyebrow>WHERE THESE CAPABILITIES MAY FIT</Eyebrow><h2>Built around real operating environments.</h2></div><p>Initial sectors to explore. These examples describe possible use cases and are not claims of existing deployments.</p></div>
-      <div className="home-industry-grid">{industries.map((industry, index) => <a className="home-industry-card" key={industry.title} href="/industries"><span className="home-industry-top"><Icon name={industry.icon} size={22} /><small>0{index + 1}</small></span><h3>{industry.title}</h3><p>{industry.description}</p><span className="home-industry-link">Explore use cases <Icon name="arrow-up-right" size={15} /></span></a>)}</div>
-      <div className="section-end-link"><a className="text-link" href="/industries">Explore industries <Icon name="arrow-right" size={17} /></a></div>
-    </div></section>
-
-    <section className="section home-delivery"><div className="container delivery-layout">
-      <div className="delivery-intro"><Eyebrow light>BUILT FOR PRACTICAL DELIVERY</Eyebrow><h2>Designed around compatibility, access and ownership.</h2><p>We begin with the site and the people who will use the result. The plan accounts for existing systems, approved access and the roles needed to act on information.</p><ButtonLink href="/services" variant="outline">How we work <Icon name="arrow-right" size={17} /></ButtonLink></div>
-      <div className="delivery-points"><article><span><Icon name="plug" size={20} /></span><div><h3>Integrate with care</h3><p>Check interfaces and permissions before choosing devices, software or connection methods.</p></div></article><article><span><Icon name="map" size={20} /></span><div><h3>Plan for site conditions</h3><p>Coordinate access, safety, connectivity, installation and customer approvals.</p></div></article><article><span><Icon name="shield" size={20} /></span><div><h3>Coordinate security</h3><p>Review data flows and access with customer teams and qualified specialists where needed.</p></div></article><article><span><Icon name="support" size={20} /></span><div><h3>Make responsibilities clear</h3><p>Agree who reviews alerts and recommendations, and who owns operational decisions.</p></div></article></div>
-      <p className="delivery-boundary"><strong>Monitoring and recommendations do not directly control equipment.</strong> Safety-critical actions stay with approved site systems, qualified personnel and customer procedures.</p>
-    </div></section>
-
-    <ClosingCta title="Let's find the right first step." text="Tell us what your team needs to connect, understand or manage. We will use that context to frame a practical conversation." />
+    <section className="section home-solutions"><div className="container"><div className="mv-section-head"><Eyebrow>OUR SOLUTIONS</Eyebrow><h2>{solutionHeading}</h2><p>You don't need everything at once. A focused assessment shows what is already in place, what information is available and which next step fits. Each solution stands on its own and connects to the others as you grow.</p></div><div className="mv-solution-grid">{solutions.map((item) => <a className="mv-solution-card" key={item.slug} href={`/solutions/${item.slug}`}><span className="mv-icon"><Icon name={item.icon as 'network'} size={24} /></span><span className="mv-card-eyebrow">{item.eyebrow}</span><h3>{item.title}</h3><p>{item.body}</p><span className="mv-tags">{item.tags.map(tag=><i key={tag}>{tag}</i>)}</span><strong>See {item.title} <Icon name="arrow-right" size={17}/></strong></a>)}</div><div className="mv-links"><ButtonLink href="/contact">{PRIMARY_CTA_LABEL} <Icon name="arrow-right" size={18}/></ButtonLink><a className="text-link" href="#how-we-work">See how the solutions connect <Icon name="arrow-right" size={17}/></a></div></div></section>
+    <section className="section home-how" id="how-we-work"><div className="container"><div className="mv-section-head mv-head-row"><div><Eyebrow>HOW WE WORK</Eyebrow><h2>Clear steps from first question to ongoing support.</h2></div><a className="text-link" href="/services">See the full delivery approach <Icon name="arrow-right" size={17}/></a></div><div className="mv-steps">{steps.map(([number,title,text])=><article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="mv-delivery"><Eyebrow>HOW WE DELIVER</Eyebrow><div>{delivery.map(([icon,title,text])=><article key={title}><span className="mv-icon"><Icon name={icon as 'plug'} size={22}/></span><h3>{title}</h3><p>{text}</p></article>)}</div></div><p className="mv-safety"><strong>Monitoring and recommendations only.</strong> We don't control equipment unless that is specifically engineered and approved with you. Safety-critical actions stay with approved site systems and qualified people.</p></div></section>
+    <section className="section home-sectors"><div className="container"><div className="mv-section-head"><Eyebrow>INDUSTRIES WE SERVE</Eyebrow><h2>One partner across industries.</h2><p>We work across industries that run on equipment, systems and data.</p></div><div className="mv-sector-grid">{sectors.map(([icon,title,text],i)=><a key={title} className={i<2?'mv-sector-card mv-sector-lead':'mv-sector-card'} href="/industries"><Icon name={icon as 'factory'} size={23}/><h3>{title}</h3><p>{text}</p></a>)}</div><a className="text-link mv-industry-link" href="/industries">See all industries <Icon name="arrow-right" size={17}/></a></div></section>
+    <section className="section home-closing"><div className="container"><Eyebrow>START A CONVERSATION</Eyebrow><h2>Let’s find the right first step.</h2><p>Tell us what your team needs to connect, understand or manage. We will use that context to frame a practical conversation.</p><ol>{['Schedule a call','Walk us through your needs','Get a scoped assessment or pilot proposal'].map((x,i)=><li key={x}><span>{i+1}</span>{x}</li>)}</ol><ButtonLink href="/contact">{PRIMARY_CTA_LABEL} <Icon name="arrow-right" size={18}/></ButtonLink></div></section>
   </>
 }

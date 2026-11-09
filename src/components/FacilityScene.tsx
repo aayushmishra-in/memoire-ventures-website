@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
-export type HeroLayer = 'it' | 'iot' | 'operations' | 'governance'
-
-const stageForLayer: Record<HeroLayer, string> = {
-  it: '01',
-  iot: '02',
-  operations: '03',
-  governance: '04',
-}
-
 const signalPath = 'M178 375 C210 366 238 330 270 325 C310 319 345 312 385 325 C405 331 415 347 425 355 C455 378 505 383 548 355 C585 331 635 286 670 265'
 
 function StageTile({
@@ -51,7 +42,7 @@ function StageTile({
   )
 }
 
-export function FacilityScene({ activeLayer }: { activeLayer: HeroLayer | null }) {
+export function FacilityScene() {
   const sceneRef = useRef<SVGSVGElement>(null)
   const [inView, setInView] = useState(false)
   const [tabVisible, setTabVisible] = useState(() => !document.hidden)
@@ -80,8 +71,6 @@ export function FacilityScene({ activeLayer }: { activeLayer: HeroLayer | null }
     }
   }, [])
 
-  const activeStage = activeLayer ? stageForLayer[activeLayer] : 'all'
-
   return (
     <svg
       ref={sceneRef}
@@ -90,7 +79,7 @@ export function FacilityScene({ activeLayer }: { activeLayer: HeroLayer | null }
       role="img"
       aria-label="Diagram: four connected stages - Establish with IT, Connect with IoT, Understand with operations intelligence, Govern AI"
       aria-describedby="facility-scene-description"
-      data-active={activeStage}
+      data-active="all"
       data-playing={playing}
       data-static={reducedMotion}
       xmlns="http://www.w3.org/2000/svg"
