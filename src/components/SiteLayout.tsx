@@ -72,17 +72,19 @@ export function SiteLayout({ children, currentPath }: { children: ReactNode; cur
                 <Icon name="chevron-down" size={15} />
               </button>
             </div>
+            {solutionsOpen && <div className="solutions-scrim" aria-hidden="true" />}
             <div className={`solutions-menu${solutionsOpen ? ' is-open' : ''}`} id="solutions-menu" aria-label="Solution areas" aria-hidden={!solutionsOpen}>
               <div className="solutions-menu-head"><span>OUR SOLUTION AREAS</span><a href="/solutions" onClick={closeMenus}>View all solutions <Icon name="arrow-right" size={15} /></a></div>
               <div className="solutions-menu-grid">
                 {pools.map((pool) => <PoolMenuLink key={pool.slug} pool={pool} close={closeMenus} active={currentPath === `/solutions/${pool.slug}`} />)}
               </div>
+              <div className="solutions-menu-cta"><strong>Not sure where to start?</strong><span className="solutions-menu-cta-separator" aria-hidden="true">|</span><a href="/contact" onClick={closeMenus}>Schedule a call with us <Icon name="arrow-right" size={16} /></a></div>
             </div>
             {standardLinks.map((item) => {
               const active = currentPath === item.href || currentPath.startsWith(`${item.href}/`)
               return <a key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className={`nav-link${active ? ' is-active' : ''}`} onClick={closeMenus}>{item.label}</a>
             })}
-            <a href="/contact" className="button button-nav" onClick={closeMenus}>Contact <Icon name="arrow-up-right" size={16} /></a>
+            <a href="/contact" className="button button-nav" onClick={closeMenus}>Contact <Icon name="arrow-right" size={16} /></a>
           </nav>
         </div>
       </header>
@@ -128,9 +130,9 @@ export function SiteLayout({ children, currentPath }: { children: ReactNode; cur
 
 function PoolMenuLink({ pool, close, active }: { pool: Pool; close: () => void; active: boolean }) {
   return <a className={`pool-menu-card${active ? ' is-active' : ''}`} href={`/solutions/${pool.slug}`} onClick={close} aria-current={active ? 'page' : undefined}>
-    <span className="pool-menu-icon"><Icon name={pool.icon} size={18} /></span>
-    <span><strong>{pool.shortTitle}</strong><small>{pool.summary}</small></span>
-    <Icon name="arrow-up-right" size={16} className="pool-menu-arrow" />
+    <span className="pool-menu-icon">{pool.slug === 'iot-solutions' ? <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="8" rx="4" /><path d="M6 9v6m3-6v6m3-6v6m5-4h6m-2-2v4M4 19h14M7 16v3m10-3v3" /><circle cx="10" cy="5" r="2" /><path d="M7 3q3-3 6 0M5 1q5-5 10 0" /></svg> : <Icon name={pool.icon} size={18} />}</span>
+    <span><strong className={pool.slug === 'iot-solutions' ? 'pool-menu-title iot-menu-title' : 'pool-menu-title'}>{pool.slug === 'iot-solutions' ? 'IoT SOLUTIONS' : pool.shortTitle.toUpperCase()}</strong><small>{pool.summary}</small></span>
+    <Icon name="arrow-right" size={16} className="pool-menu-arrow" />
   </a>
 }
 

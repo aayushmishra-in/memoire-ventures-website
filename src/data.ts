@@ -62,7 +62,7 @@ export const pools: Pool[] = [
   {
     number: '03', slug: 'ai-infrastructure-intelligence', shortTitle: 'AI & Operations Intelligence', title: 'AI Infrastructure and Operations Intelligence',
     eyebrow: 'UNDERSTAND WHAT IS HAPPENING', icon: 'chart',
-    summary: 'Bring operational data into context and use analytics to help people investigate change.',
+    summary: 'Turn equipment and system data into dashboards, alerts and recommendations your team can act on.',
     intro: 'Operational information often sits across devices, industrial systems and business software. Memoire can help connect permitted sources, organize useful views and apply analytics where the data and use case are suitable.',
     boundary: 'Analysis and AI outputs can be incomplete or wrong. They support investigation and human decisions. Predictions require relevant historical data, technical validation and ongoing review. They are not a guarantee of future performance.',
     offers: [
@@ -79,7 +79,7 @@ export const pools: Pool[] = [
   {
     number: '04', slug: 'ai-governance-risk', shortTitle: 'AI Governance & Risk', title: 'AI Governance and Risk',
     eyebrow: 'MANAGE AI USE RESPONSIBLY', icon: 'shield',
-    summary: 'Give teams a clearer way to inventory AI, review risk and keep people accountable.',
+    summary: 'Know where AI is used, who owns it and what risks it carries, with the policies and records to back it up.',
     intro: 'Organizations need to know where AI is used, who owns it and what review is appropriate. Memoire can help shape inventories, workflows and evidence around the organization, the use case and the requirements that apply.',
     boundary: 'Governance support helps organize decisions and evidence. It does not provide legal advice, guarantee compliance or confer certification or regulatory approval. Qualified counsel and specialists should review applicable requirements.',
     offers: [

@@ -1,6 +1,23 @@
+import { useState, type FocusEvent, type MouseEvent } from 'react'
 import { industries, lifecycle, pools } from '../data'
 import { ButtonLink, ClosingCta, Eyebrow, PoolCard } from '../components/SiteLayout'
 import { Icon } from '../components/Icon'
+import { FacilityScene, type HeroLayer } from '../components/FacilityScene'
+
+const heroLayers: { id: HeroLayer; number: string; label: string; href: string }[] = [
+  { id: 'it', number: '01', label: 'ESTABLISH · IT', href: '/solutions/it-solutions' },
+  { id: 'iot', number: '02', label: 'CONNECT · IoT', href: '/solutions/iot-solutions' },
+  { id: 'operations', number: '03', label: 'UNDERSTAND · OPERATIONS INTELLIGENCE', href: '/solutions/ai-infrastructure-intelligence' },
+  { id: 'governance', number: '04', label: 'GOVERN · AI GOVERNANCE', href: '/solutions/ai-governance-risk' },
+]
+
+function clearLayerOnPointerLeave(event: MouseEvent<HTMLAnchorElement>, clear: () => void) {
+  if (!event.currentTarget.matches(':focus-visible')) clear()
+}
+
+function clearLayerOnBlur(event: FocusEvent<HTMLAnchorElement>, clear: () => void) {
+  if (!event.currentTarget.matches(':hover')) clear()
+}
 
 const story = [
   { icon: 'network' as const, number: '01', title: 'Support your technology', text: 'Plan and connect the business systems people rely on.' },
@@ -10,21 +27,33 @@ const story = [
 ]
 
 export default function Home() {
+  const [activeHeroLayer, setActiveHeroLayer] = useState<HeroLayer | null>(null)
+
   return <>
     <section className="hero-section">
       <div className="container hero-layout">
         <div className="hero-copy">
-          <h1>One business.<br /><em>Connected technology.</em></h1>
-          <p className="hero-lede">Memoire helps businesses support their technology, connect physical operations, understand what is happening and manage AI use responsibly.</p>
+          <Eyebrow>TECHNOLOGY SOLUTIONS &amp; TRANSFORMATION</Eyebrow>
+          <h1>One Business.<br /><em>Connected Technology.</em></h1>
+          <p className="hero-lede">We connect your IT, equipment and operational data so you can see what’s happening, and put clear controls around how AI is used. One accountable partner, from first assessment to ongoing support.</p>
           <div className="hero-actions"><ButtonLink href="/contact">Discuss a solution <Icon name="arrow-right" size={18} /></ButtonLink><ButtonLink href="/solutions" variant="outline">Explore our capabilities <Icon name="arrow-right" size={17} /></ButtonLink></div>
         </div>
         <figure className="hero-visual">
-          <img src="/images/industrial-pump-room.jpg" alt="Illustrative view of industrial pump and motor equipment" fetchPriority="high" />
-          <div className="hero-photo-caption">Equipment and utility monitoring<br />shown as an illustrative setting</div>
-          <figcaption>Illustrative industrial site · no customer deployment depicted</figcaption>
+          <FacilityScene activeLayer={activeHeroLayer} />
         </figure>
       </div>
-      <div className="container hero-bottom-line"><span>IT</span><i /><span>IoT</span><i /><span>OPERATIONS INTELLIGENCE</span><i /><span>AI GOVERNANCE</span></div>
+      <div className="container hero-bottom-line" role="group" aria-label="Highlight a connected stage in the Signal Path illustration">
+        {heroLayers.map((layer) => <a
+          key={layer.id}
+          href={layer.href}
+          className="hero-layer-button"
+          data-stage={layer.id}
+          onMouseEnter={() => setActiveHeroLayer(layer.id)}
+          onMouseLeave={(event) => clearLayerOnPointerLeave(event, () => setActiveHeroLayer(null))}
+          onFocus={() => setActiveHeroLayer(layer.id)}
+          onBlur={(event) => clearLayerOnBlur(event, () => setActiveHeroLayer(null))}
+        ><span>{layer.number}</span>{layer.label}</a>)}
+      </div>
     </section>
 
     <section className="section story-section"><div className="container">
