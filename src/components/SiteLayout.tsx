@@ -1,5 +1,5 @@
 import { useEffect, useState, type FocusEvent, type ReactNode } from 'react'
-import { pools, type Pool } from '../data'
+import { contactEmail, contactMailto, pools, type Pool } from '../data'
 import { Icon } from './Icon'
 
 const standardLinks = [
@@ -113,10 +113,7 @@ export function SiteLayout({ children, currentPath }: { children: ReactNode; cur
           </div>
           <div className="footer-column footer-contact-column">
             <h2>Get in touch</h2>
-            <a href="/contact">Discuss a solution <Icon name="arrow-up-right" size={15} /></a>
-            <span className="footer-placeholder">[ADD EMAIL]</span>
-            <span className="footer-placeholder">[ADD PHONE]</span>
-            <span className="footer-placeholder">[ADD SERVICE REGIONS]</span>
+            <a className="contact-email-link" href={contactMailto}>{contactEmail}</a>
           </div>
         </div>
         <div className="container footer-bottom">

@@ -20,8 +20,6 @@ export default function About() {
       <article><span><Icon name="network" size={20} /></span><p>FOUNDER</p><h3>[ADD FOUNDER NAME AND TITLE]</h3></article>
       <article><span><Icon name="activity" size={20} /></span><p>TEAM</p><h3>[ADD TEAM BIOS]</h3></article>
       <article><span><Icon name="clock" size={20} /></span><p>COMPANY BACKGROUND</p><h3>[ADD COMPANY BACKGROUND]</h3></article>
-      <article><span><Icon name="map" size={20} /></span><p>OPERATING LOCATIONS</p><h3>[ADD OPERATING LOCATIONS]</h3></article>
-      <article><span><Icon name="route" size={20} /></span><p>SERVICE REGIONS</p><h3>[ADD SERVICE REGIONS]</h3></article>
     </div></div></section>
     <ClosingCta title="Get to know the work through a real need." text="Tell us what your organization wants to connect or understand. We can begin with the context and shape the conversation from there." />
   </>

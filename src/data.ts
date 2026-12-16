@@ -1,5 +1,8 @@
 import type { IconName } from './components/Icon'
 
+export const contactEmail = 'contact@memoireventures.com'
+export const contactMailto = `mailto:${contactEmail}`
+
 export type Offer = {
   title: string
   summary: string

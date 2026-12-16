@@ -478,6 +478,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 /* Contact */
 .contact-section { background: var(--black); }
+.contact-email-link { max-width: 100%; overflow-wrap: anywhere; }
+.contact-email-link svg { flex-shrink: 0; }
 .contact-layout { display: grid; grid-template-columns: .68fr 1fr; gap: 70px; align-items: start; }
 .contact-aside { position: sticky; top: 115px; }
 .contact-aside h2 { margin: 0 0 17px; }
